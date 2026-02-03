@@ -20,7 +20,7 @@ defmodule XpegTest do
     run(patt("a"), "a")
     run(patt("a"), "b", :error)
     run(patt("abc"), "abc")
-    run(patt('abc'), "abc")
+    run(patt(~c"abc"), "abc")
     run(patt("abc"), "-bcd", :error)
     run(patt("abc"), "a-cd", :error)
     run(patt("abc"), "ab-d", :error)
@@ -28,38 +28,38 @@ defmodule XpegTest do
   end
 
   test "set" do
-    run(patt({'a'}), "a")
-    run(patt({'b'}), "a", :error)
-    run(patt({'a', 'b'}), "a")
-    run(patt({'a', 'b'}), "b")
-    run(patt({'a', 'b'}), "c", :error)
-    run(patt({'a', 'b', 'c'}), "a")
-    run(patt({'a', 'b', 'c'}), "b")
-    run(patt({'a', 'b', 'c'}), "c")
-    run(patt({'a', 'b', 'c'}), "d", :error)
-    run(patt({'a'..'c'}), "a")
-    run(patt({'a'..'c'}), "b")
-    run(patt({'a'..'c'}), "c")
-    run(patt({'a'..'c'}), "d", :error)
-    run(patt({'a'..'c', 'd'}), "a")
-    run(patt({'a'..'c', 'd'}), "b")
-    run(patt({'a'..'c', 'd'}), "c")
-    run(patt({'a'..'c', 'd'}), "d")
-    run(patt({'a', 'b'..'d'}), "a")
-    run(patt({'a', 'b'..'d'}), "b")
-    run(patt({'a', 'b'..'d'}), "c")
-    run(patt({'a', 'b'..'d'}), "d")
-    run(patt({'a', 'b'..'c', 'd'}), "a")
-    run(patt({'a', 'b'..'c', 'd'}), "b")
-    run(patt({'a', 'b'..'c', 'd'}), "c")
-    run(patt({'a', 'b'..'c', 'd'}), "d")
-    run(patt({'a'..'c', 'e'..'g'}), "a")
-    run(patt({'a'..'c', 'e'..'g'}), "b")
-    run(patt({'a'..'c', 'e'..'g'}), "c")
-    run(patt({'a'..'c', 'e'..'g'}), "d", :error)
-    run(patt({'a'..'c', 'e'..'g'}), "e")
-    run(patt({'a'..'c', 'e'..'g'}), "f")
-    run(patt({'a'..'c', 'e'..'g'}), "g")
+    run(patt({~c"a"}), "a")
+    run(patt({~c"b"}), "a", :error)
+    run(patt({~c"a", ~c"b"}), "a")
+    run(patt({~c"a", ~c"b"}), "b")
+    run(patt({~c"a", ~c"b"}), "c", :error)
+    run(patt({~c"a", ~c"b", ~c"c"}), "a")
+    run(patt({~c"a", ~c"b", ~c"c"}), "b")
+    run(patt({~c"a", ~c"b", ~c"c"}), "c")
+    run(patt({~c"a", ~c"b", ~c"c"}), "d", :error)
+    run(patt({~c"a"..~c"c"}), "a")
+    run(patt({~c"a"..~c"c"}), "b")
+    run(patt({~c"a"..~c"c"}), "c")
+    run(patt({~c"a"..~c"c"}), "d", :error)
+    run(patt({~c"a"..~c"c", ~c"d"}), "a")
+    run(patt({~c"a"..~c"c", ~c"d"}), "b")
+    run(patt({~c"a"..~c"c", ~c"d"}), "c")
+    run(patt({~c"a"..~c"c", ~c"d"}), "d")
+    run(patt({~c"a", ~c"b"..~c"d"}), "a")
+    run(patt({~c"a", ~c"b"..~c"d"}), "b")
+    run(patt({~c"a", ~c"b"..~c"d"}), "c")
+    run(patt({~c"a", ~c"b"..~c"d"}), "d")
+    run(patt({~c"a", ~c"b"..~c"c", ~c"d"}), "a")
+    run(patt({~c"a", ~c"b"..~c"c", ~c"d"}), "b")
+    run(patt({~c"a", ~c"b"..~c"c", ~c"d"}), "c")
+    run(patt({~c"a", ~c"b"..~c"c", ~c"d"}), "d")
+    run(patt({~c"a"..~c"c", ~c"e"..~c"g"}), "a")
+    run(patt({~c"a"..~c"c", ~c"e"..~c"g"}), "b")
+    run(patt({~c"a"..~c"c", ~c"e"..~c"g"}), "c")
+    run(patt({~c"a"..~c"c", ~c"e"..~c"g"}), "d", :error)
+    run(patt({~c"a"..~c"c", ~c"e"..~c"g"}), "e")
+    run(patt({~c"a"..~c"c", ~c"e"..~c"g"}), "f")
+    run(patt({~c"a"..~c"c", ~c"e"..~c"g"}), "g")
   end
 
   test "zero-or-one" do
@@ -69,21 +69,21 @@ defmodule XpegTest do
   end
 
   test "zero-or-more" do
-    run(patt(star('a')), "aaaa")
-    run(patt(star('a') * 'b'), "aaaab")
-    run(patt(star('a') * 'b'), "bbbbb")
-    run(patt(star('a') * 'b'), "caaab", :error)
+    run(patt(star(~c"a")), "aaaa")
+    run(patt(star(~c"a") * ~c"b"), "aaaab")
+    run(patt(star(~c"a") * ~c"b"), "bbbbb")
+    run(patt(star(~c"a") * ~c"b"), "caaab", :error)
   end
 
   test "one-or-more" do
-    run(patt(+'a' * 'b'), "aaaab")
-    run(patt(+'a' * 'b'), "ab")
-    run(patt(+'a' * 'b'), "b", :error)
+    run(patt(+~c"a" * ~c"b"), "aaaab")
+    run(patt(+~c"a" * ~c"b"), "ab")
+    run(patt(+~c"a" * ~c"b"), "b", :error)
   end
 
   test "not-predicate" do
-    run(patt('a' * !'b'), "ac")
-    run(patt('a' * !'b'), "ab", :error)
+    run(patt(~c"a" * !~c"b"), "ac")
+    run(patt(~c"a" * !~c"b"), "ab", :error)
   end
 
   test "and-predicate" do
@@ -101,15 +101,15 @@ defmodule XpegTest do
   end
 
   test "[m..n]: count" do
-    run(patt('a'[2..4] * !1), "", :error)
-    run(patt('a'[2..4] * !1), "a", :error)
-    run(patt('a'[2..4] * !1), "aa")
-    run(patt('a'[2..4] * !1), "aaa")
-    run(patt('a'[2..4] * !1), "aaaa")
-    run(patt('a'[2..4] * !1), "aaaaa", :error)
-    run(patt('a'[0..1] * !1), "")
-    run(patt('a'[0..1] * !1), "a")
-    run(patt('a'[0..1] * !1), "aa", :error)
+    run(patt(~c"a"[2..4] * !1), "", :error)
+    run(patt(~c"a"[2..4] * !1), "a", :error)
+    run(patt(~c"a"[2..4] * !1), "aa")
+    run(patt(~c"a"[2..4] * !1), "aaa")
+    run(patt(~c"a"[2..4] * !1), "aaaa")
+    run(patt(~c"a"[2..4] * !1), "aaaaa", :error)
+    run(patt(~c"a"[0..1] * !1), "")
+    run(patt(~c"a"[0..1] * !1), "a")
+    run(patt(~c"a"[0..1] * !1), "aa", :error)
   end
 
   test "|: ordered choice" do
@@ -127,38 +127,43 @@ defmodule XpegTest do
   test "-: difference" do
     run(patt("abcd" - "abcdef"), "abcdefgh", :error)
     run(patt("abcd" - "abcdf"), "abcdefgh")
-    run(patt({'a','b','c'} - {'a'}), "a", :error)
+    run(patt({~c"a", ~c"b", ~c"c"} - {~c"a"}), "a", :error)
   end
 
   test "Misc combos" do
-    run(patt('a' | 'b' * 'c'), "a")
-    run(patt('a' | 'b' * 'c' | 'd' * 'e' * 'f'), "a")
-    run(patt('a' | 'b' * 'c' | 'd' * 'e' * 'f'), "bc")
-    run(patt('a' | 'b' * 'c' | 'd' * 'e' * 'f'), "def")
-    run(patt({'a','b'} * 'c' | {'a','b'} * 'e'), "ac")
-    run(patt({'a','b'} * 'c' | {'a','b'} * 'e'), "ae")
+    run(patt(~c"a" | ~c"b" * ~c"c"), "a")
+    run(patt(~c"a" | ~c"b" * ~c"c" | ~c"d" * ~c"e" * ~c"f"), "a")
+    run(patt(~c"a" | ~c"b" * ~c"c" | ~c"d" * ~c"e" * ~c"f"), "bc")
+    run(patt(~c"a" | ~c"b" * ~c"c" | ~c"d" * ~c"e" * ~c"f"), "def")
+    run(patt({~c"a", ~c"b"} * ~c"c" | {~c"a", ~c"b"} * ~c"e"), "ac")
+    run(patt({~c"a", ~c"b"} * ~c"c" | {~c"a", ~c"b"} * ~c"e"), "ae")
   end
-  
+
   test "grammars" do
-    p = peg One do
-      One <- "1"
-    end
+    p =
+      peg One do
+        One <- "1"
+      end
+
     assert(match(p, "1").result == :ok)
-    p = peg One do
-      One <- Two
-      Two <- "2"
-    end
+
+    p =
+      peg One do
+        One <- Two
+        Two <- "2"
+      end
+
     assert(match(p, "2").result == :ok)
   end
 
   test "peephole bug" do
-    p = peg :flop do
-      :flop <- "3" | (:two)
-      :two <- "2"
-    end
+    p =
+      peg :flop do
+        :flop <- "3" | :two
+        :two <- "2"
+      end
+
     assert(match(p, "3").result == :ok)
     assert(match(p, "2").result == :ok)
   end
-
-
 end
